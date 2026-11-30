@@ -72,6 +72,13 @@ body.cv-editing [contenteditable="true"] {
   cursor: text;
 }
 
+body.cv-editing .page img,
+body.cv-editing .content img {
+  cursor: pointer;
+  outline: 2px dashed rgba(37, 99, 235, 0.45);
+  outline-offset: 2px;
+}
+
 @media print {
   .cv-tools,
   .cv-tools-hint {
