@@ -16,8 +16,8 @@
     .content{max-width:950px;margin:25px auto;padding:30px 40px;box-shadow:0 10px 30px rgba(0,0,0,.1);background:#fff}
     p,li{font-size:13.8px}
     .bullet{margin-left:16px}
-    @media(max-width:640px){.content{padding:20px 18px;margin:0}.content .text-3xl{font-size:1.6rem}.grid-cols-2{grid-template-columns:1fr}}
-    @page{margin:20mm 15mm}
+    @media screen and (max-width:640px){.content{padding:20px 18px;margin:0}.content .text-3xl{font-size:1.6rem}.grid-cols-2{grid-template-columns:1fr}}
+    @page{size:A4;margin:20mm 15mm}
     @media print {
       body{background:white!important;padding:0!important;margin:0!important}
       .bg-gray-100{background:white!important}
@@ -26,6 +26,7 @@
       p,li{font-size:12.8px}.mb-5{margin-bottom:10px}.mb-6{margin-bottom:10px}
     }
   </style>
+  <link rel="stylesheet" href="cv-tools.css">
 </head>
 <body class="bg-gray-100 py-6">
   <div class="content">
@@ -178,5 +179,6 @@
     </div>
 
   </div>
+  <script src="cv-tools.js" defer></script>
 </body>
 </html>

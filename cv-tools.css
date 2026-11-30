@@ -1,0 +1,90 @@
+/* CV Tools - Edit/Print toolbar */
+.cv-tools {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 9999;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.cv-tools button {
+  appearance: none;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.cv-tools button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+}
+
+.cv-tools button:active {
+  transform: translateY(0);
+}
+
+.cv-tools .cv-tools-edit[aria-pressed="true"] {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.cv-tools .cv-tools-edit[aria-pressed="true"]:hover {
+  background: #1d4ed8;
+}
+
+.cv-tools-hint {
+  position: fixed;
+  top: 58px;
+  right: 16px;
+  z-index: 9999;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  color: #334155;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+  display: none;
+}
+
+.cv-tools-hint.is-visible {
+  display: block;
+}
+
+body.cv-editing [contenteditable="true"] {
+  outline: 2px dashed rgba(37, 99, 235, 0.35);
+  outline-offset: 4px;
+  cursor: text;
+}
+
+@media print {
+  .cv-tools,
+  .cv-tools-hint {
+    display: none !important;
+  }
+
+  body.cv-editing [contenteditable="true"] {
+    outline: none !important;
+  }
+
+  /* Preserve color and layout fidelity in print */
+  html, body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
